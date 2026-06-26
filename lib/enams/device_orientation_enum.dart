@@ -1,0 +1,1 @@
+enum DeviceOrientation { none, landscape, portrait, landscapeFlipped, portraitFlipped }

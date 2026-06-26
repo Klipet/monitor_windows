@@ -1,0 +1,262 @@
+import 'dart:io';
+
+import 'package:flutter/foundation.dart';
+import 'package:monitor_windows/enams/iris_status_enum.dart';
+import 'package:sound_library/sound_library.dart';
+import 'package:path/path.dart' as p;
+import 'package:flutter/material.dart';
+import 'package:hive_flutter/adapters.dart';
+
+import '../utils/file_logger.dart';
+
+class SettingsHeader extends ChangeNotifier {
+  Sounds _sounds = Sounds.success;
+  bool _soundActive = false;
+  bool _deleteActive = false;
+  bool _videoPlayer = false;
+  String  _animatie = "Default"; // Значение по умолчанию;
+  Color _backgroundColor = Colors.white;
+  String _textTitle = '';
+  String _styleTitle = 'Roboto';
+  File? _selectedImage;
+  Color _textColor = Colors.black;
+  double _sizeText = 0.0;
+  double _paddingHeader = 0.0;
+  double _sizeToolBar = 0.0;
+  int _deleteHours = 24;
+  int _sizeBox = 4;
+  bool _dopMenu = false;
+  bool _irisActive = false;
+  int _irisStatusKey = 0;
+  Alignment _alignment = Alignment.bottomRight;
+
+
+  Color get backgroundColor => _backgroundColor;
+  String get textTitle => _textTitle;
+  String get styleTitle => _styleTitle;
+  Color get textColor => _textColor;
+  double get sizeText => _sizeText;
+  double get paddingHeader => _paddingHeader;
+  double get sizeToolBar => _sizeToolBar;
+  int get deleteHours => _deleteHours;
+  File? get selectedImage => _selectedImage;
+  Sounds? get sounds => _sounds;
+  bool get soundActive => _soundActive;
+  bool get deleteActive => _deleteActive;
+  bool get videoPlayer => _videoPlayer;
+  String get animatie => _animatie;
+  int get sizeBox => _sizeBox;
+  bool get dopMenu => _dopMenu;
+  bool get irisActive => _irisActive;
+  IrisStatusEnum get irisStatus => IrisStatusEnum.values[_irisStatusKey];
+  Alignment get alignment => _alignment;
+
+
+  SettingsHeader() {
+    _loadSettings();
+  }
+
+  void _loadSettings() async {
+    var box = Hive.box('settings');
+    _backgroundColor = Color(box.get('backgroundColor', defaultValue: Colors.white.value));
+    _textColor = Color(box.get('textColor', defaultValue: Colors.black.value));
+    _textTitle = box.get('textTitle', defaultValue: '');
+    _styleTitle = box.get('styleTitle', defaultValue: 'Roboto');
+    _sizeText = box.get('sizeText', defaultValue: 0.0);
+    _paddingHeader = box.get('paddingHeader', defaultValue: 0.0);
+    _sizeToolBar = box.get('sizeToolBar', defaultValue: 0.0);
+    _deleteHours = box.get('deleteHours', defaultValue: 0);
+    //  _sounds = box.get('sounds', defaultValue: Sounds.action.toString());
+    String? savedSound  = box.get('sounds');
+    if (savedSound != null) {
+      _sounds = Sounds.values.firstWhere(
+            (sound) => sound.toString() == savedSound,
+        orElse: () => Sounds.success,
+      );
+    }
+    _soundActive = box.get('soundActive', defaultValue: false);
+    _deleteActive = box.get('deleteActive', defaultValue: false);
+    _videoPlayer = box.get('videoPlayer', defaultValue: false);
+    _animatie = box.get('animatie', defaultValue: "Default");
+    final imagePath = box.get('selectedImage') as String?;
+    if (imagePath != null) {
+      final file = File(imagePath);
+      _selectedImage = await file.exists() ? file : null;
+      if (_selectedImage == null) {
+        box.delete('selectedImage'); // чистим битый путь
+      }
+    }
+    _sizeBox = box.get('sizeBox', defaultValue: 4);
+    _dopMenu = box.get('dopMenu', defaultValue:  false);
+    _irisActive = box.get('irisActive', defaultValue: false);
+    _irisStatusKey = box.get('irisStatusKey', defaultValue: 0);
+    _alignment = box.get('alignmentHeader', defaultValue: Alignment.bottomRight);
+    notifyListeners();
+
+  }
+
+  void _saveSettings() {
+    var box = Hive.box('settings');
+    box.put('backgroundColor', _backgroundColor.value);
+    box.put('textColor', _textColor.value);
+    box.put('textTitle', _textTitle);
+    box.put('styleTitle', _styleTitle);
+    box.put('sizeText', _sizeText);
+    box.put('sizeToolBar', _sizeToolBar);
+    box.put('deleteHours', _deleteHours);
+    if (kDebugMode) {
+      print( 'save succes Box $_deleteHours, ${box.get('deleteHours')}');
+    }
+    box.put('sounds', _sounds.toString());
+    box.put('paddingHeader', _paddingHeader);
+    box.put('soundActive', _soundActive);
+    box.put('deleteActive', _deleteActive);
+    box.put('videoPlayer', _videoPlayer);
+    box.put('animatie', _animatie);
+    box.put('selectedImage', _selectedImage?.path);
+    box.put('sizeBox', _sizeBox);
+    box.put('dopMenu', _dopMenu);
+    box.put('irisActive', _irisActive);
+    box.put('irisStatusKey', _irisStatusKey);
+    box.put('alignmentHeader', _alignment);
+  }
+  void updateAgnmentHeader(Alignment aligmantRight){
+    _alignment = aligmantRight;
+    _saveSettings();
+    notifyListeners();
+  }
+  void updateSizeBox(int value) {
+    _sizeBox = value;
+    _saveSettings();
+    notifyListeners();
+  }
+
+  void saveHeader(){
+    _saveSettings();
+    print( 'save succes ScreenSettingsHeader');
+  }
+  void updateSounds(Sounds sounds) {
+    _sounds = sounds;
+    _saveSettings();
+    notifyListeners();
+  }
+
+  void updateDeleteHours(int value) {
+    _deleteHours = value;
+    _saveSettings();
+    notifyListeners();
+  }
+  void updateShowVideoPlayer(bool value) {
+    _videoPlayer = value;
+    _saveSettings();
+    notifyListeners();
+  }
+  void updateDeleteActivate(bool value) {
+    _deleteActive = value;
+    _saveSettings();
+    notifyListeners();
+  }
+  void updateAnimation(String value) {
+    _animatie = value;
+    _saveSettings();
+    notifyListeners();
+  }
+  void updateSoundsActive(bool value) {
+    _soundActive = value;
+    _saveSettings();
+    notifyListeners();
+  }
+
+  void updateTextColor(Color color) {
+    _textColor = color;
+    _saveSettings();
+    notifyListeners();
+  }
+  void updateBackgroundColor(Color color) {
+    _backgroundColor = color;
+    _saveSettings();
+    notifyListeners();
+  }
+  void updateSizeText(double value) {
+    _sizeText = value;
+    _saveSettings();
+    notifyListeners();
+  }
+  void updatePaddingText(double value) {
+    _paddingHeader = value;
+    _saveSettings();
+    notifyListeners();
+  }
+  void updateSizeToolBar(double value) {
+    _sizeToolBar = value;
+    _saveSettings();
+    notifyListeners();
+  }
+  void updateTitle(String text) {
+    _textTitle = text;
+    _saveSettings();
+    notifyListeners();
+  }
+  void updateFontTitle(String text) {
+    _styleTitle = text;
+    _saveSettings();
+    notifyListeners();
+  }
+
+
+  Future<void> updateSelectedImage(File? image) async {
+    try {
+      if (image == null) {
+        await _deleteCurrentImage();
+        return;
+      }
+
+      final photoDir = await _ensurePhotoDir();
+      final newFileName = '${DateTime.now().millisecondsSinceEpoch}-${p.basename(image.path)}';
+      final newPath = p.join(photoDir.path, newFileName);
+
+      await _deleteCurrentImage(); // bug fix: удаляем старый перед заменой
+      _selectedImage = await image.copy(newPath);
+      _saveSettings();
+      notifyListeners();
+    } catch (e) {
+      FileLogger().logError('updateSelectedImage error: $e');
+    }
+  }
+
+
+  Future<void> _deleteCurrentImage() async {
+    if (_selectedImage != null && await _selectedImage!.exists()) {
+      await _selectedImage!.delete();
+    }
+    _selectedImage = null;
+    notifyListeners();
+  }
+
+
+  Future<Directory> _ensurePhotoDir() async {
+    final exeDir = File(Platform.resolvedExecutable).parent.path;
+    final photoDir = Directory('$exeDir/photo');
+    if (!await photoDir.exists()) {
+      await photoDir.create(recursive: true);
+    }
+    return photoDir;
+  }
+
+  void updateDopMenu(bool value) {
+    _dopMenu = value;
+    _saveSettings();
+    notifyListeners();
+  }
+
+  void updateIris(bool value) {
+    _irisActive = value;
+    _saveSettings();
+    notifyListeners();
+  }
+  void updateIrisStatus(IrisStatusEnum  value) {
+    _irisStatusKey = value.index;
+    _saveSettings();
+    notifyListeners();
+  }
+}

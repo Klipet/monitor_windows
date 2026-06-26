@@ -1,0 +1,1 @@
+enum IrisStatusEnum {loading, success, licenseDenied, error }

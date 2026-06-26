@@ -1,0 +1,1 @@
+enum RegisterResultEnum { success, invalidLicense, serverError }

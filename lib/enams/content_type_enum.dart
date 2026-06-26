@@ -1,0 +1,1 @@
+enum ContentTypeEnum { none, image, video, url, html, ticker }

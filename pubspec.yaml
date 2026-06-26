@@ -1,0 +1,87 @@
+name: monitor_windows
+description: "A new Flutter project."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+ # desktop: ^6.0.2
+  fullscreen_window: ^1.0.3
+  window_manager: ^0.5.1
+  hotkey_manager: ^0.2.3
+  win32: ^6.3.0
+  shared_preferences: ^2.5.5
+  http: ^1.2.1
+  flutter_colorpicker: ^1.0.3
+  provider: ^6.1.2
+  hive_flutter: ^1.1.0
+  google_fonts: ^8.1.0
+  overlay_support: ^2.0.0
+  permission_handler: ^12.0.3
+  filepicker_windows: ^3.0.2
+  flutter_autostart: ^0.0.2
+#  launch_at_startup: ^0.5.1
+  package_info_plus: ^10.1.0
+  synchronized_keyboard_listener: ^0.1.0
+  sound_library: ^1.0.0
+  lottie: ^3.4.0
+  simple_animations: ^5.0.2
+  pinput: ^6.0.2
+  uuid: ^4.3.0
+  system_info2: ^4.0.0
+  network_info_plus: ^8.1.0
+  numpad: ^0.0.2
+  device_info_plus: ^13.1.0
+  disk_space_plus: ^0.2.6
+  animated_text_kit: ^4.2.2
+  intranet_ip: ^1.0.2
+  logging: ^1.2.0
+  logger: ^2.4.0
+  video_player_win: ^3.1.0
+  colorful_circular_progress_indicator: ^0.0.2
+  gif_view: ^1.0.3
+  hexcolor: ^3.0.1
+  flutter_screenutil: ^5.9.3
+  flutter_layout_grid: ^2.0.7
+  analyzer: ^6.4.0
+  tab_container: ^3.5.3
+  media_kit: ^1.1.11
+  media_kit_video: ^2.0.1
+  webview_windows: ^0.4.0
+  media_kit_libs_windows_video: ^1.0.9
+  iris360_plugin:
+    git:
+      url: https://oauth2:glpat-rsAWjchu9v5SLKfZLgH0l286MQp1OmkH.01.0w0qr1a0c@git.eservicii.md/eservicii/flutter/iris360_plugin.git
+      ref: dev
+  cupertino_icons: ^1.0.8
+
+
+dependency_overrides:
+  win32: ^6.0.1
+  win32_registry: ^3.0.3
+
+
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  hive_generator: ^2.0.1
+  build_runner: ^2.1.7
+
+
+
+
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/up-right.png
+    - assets/images/up-left.png
+    - assets/images/down-right.png
+    - assets/images/down-left.png
+    - assets/lotti/errorWifi.json
