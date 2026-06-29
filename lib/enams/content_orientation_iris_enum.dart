@@ -1,0 +1,1 @@
+enum ContentOrientationIrisEnum { landscape, portrait, square }

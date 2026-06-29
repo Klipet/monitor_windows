@@ -387,9 +387,7 @@ class _AnimationWidgetState extends State<AnimationWidget> with WindowListener {
   Widget _buildLeftOrders() {
     if (widget.ordersListLeft.isEmpty) return const SizedBox.shrink();
     return SingleChildScrollView(
-      scrollDirection: !alignmentData()
-          ? Axis.vertical
-          : Axis.horizontal,
+      scrollDirection: !alignmentData() ? Axis.vertical : Axis.horizontal,
       child: Consumer<SettingsBoxLeft>(
         builder: (_, settingsBox, __) {
           final sorted = List.from(widget.ordersListLeft)
@@ -456,9 +454,7 @@ class _AnimationWidgetState extends State<AnimationWidget> with WindowListener {
     if (widget.ordersListRight.isEmpty) return const SizedBox.shrink();
 
     return SingleChildScrollView(
-      scrollDirection: !alignmentData()
-          ? Axis.horizontal
-          : Axis.vertical,
+      scrollDirection: !alignmentData() ? Axis.vertical : Axis.horizontal,
       child: Consumer<SettingsBoxRight>(
         builder: (_, settingsBox, __) {
           final sorted = List.from(widget.ordersListRight)
@@ -470,9 +466,7 @@ class _AnimationWidgetState extends State<AnimationWidget> with WindowListener {
             child: Stack(
               children: [
                 Wrap(
-                  direction: alignmentData()
-                      ? Axis.horizontal
-                      : Axis.vertical,
+                  direction: alignmentData() ? Axis.vertical : Axis.horizontal,
                   children: List.generate(count, (i) {
                     return _buildOrderBox(
                       value: sorted[i].toString(),
