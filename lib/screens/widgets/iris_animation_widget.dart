@@ -378,121 +378,125 @@ class _IrisAnimationWidgetState extends State<IrisAnimationWidget>
 
 
   Widget irisAlignment(SettingsHeader settingHeader) {
-    print('current Size: ${MediaQuery.of(context).size}');
+    print('current Size: ${_w} * $_h');
     switch (settingHeader.alignment) {
       case Alignment.centerLeft:
-        return Row(
-          children: [
-            SizedBox(
-              width: _w,
-              height: _h,
-              child: MediaQuery(
-                data: MediaQuery.of(context).copyWith(
-                  size: Size(_w, _h),
+        return SizedBox.expand(
+          child: Row(
+            children: [
+              SizedBox(
+                width: _w,
+                height: _h,
+                child: MediaQuery(
+                  data: MediaQuery.of(context).copyWith(
+                    size: Size(_w, _h),
+                  ),
+                  child: const IrisRoot(),
                 ),
-                child: const IrisRoot(),
               ),
-            ),
-            VerticalDivider( width: 1,
-              thickness: 1, color: Colors.black,),
-            Expanded(
-              child: Column(
-                children: [
-                  Expanded(child: _buildLeftColumn(settingHeader)),
-                  Expanded(child: _buildRightColumn(settingHeader)),
-                ],
+              VerticalDivider( width: 1,
+                thickness: 1, color: Colors.black,),
+              Expanded(
+                child: Column(
+                  children: [
+                    Expanded(child: _buildLeftColumn(settingHeader)),
+                    Expanded(child: _buildRightColumn(settingHeader)),
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         );
       case Alignment.centerRight:
-        return Row(
-          children: [
-            Expanded(
-              flex: 2,
-              child: Column(
-                children: [
-                  Expanded(child: _buildLeftColumn(settingHeader)),
-                  Expanded(child: _buildRightColumn(settingHeader)),
-                ],
-              ),
-            ),
-            VerticalDivider( width: 1,
-              thickness: 1, color: Colors.black,),
-            SizedBox(
-              width: _w,
-              height: _h,
-              child: MediaQuery(
-                data: MediaQuery.of(context).copyWith(
-                  size: Size(_w, _h),
+        return SizedBox.expand(
+          child: Row(
+            children: [
+              Expanded(
+                flex: 1,
+                child: Column(
+                  children: [
+                    Expanded(child: _buildLeftColumn(settingHeader)),
+                    Expanded(child: _buildRightColumn(settingHeader)),
+                  ],
                 ),
-                child: const IrisRoot(),
               ),
-            ),
-          ],
+              VerticalDivider( width: 1,
+                thickness: 1, color: Colors.black,),
+              SizedBox(
+                width: _w,
+                height: _h,
+                child: MediaQuery(
+                  data: MediaQuery.of(context).copyWith(
+                    size: Size(_w, _h),
+                  ),
+                  child: const IrisRoot(),
+                ),
+              ),
+            ],
+          ),
         );
       case Alignment.bottomCenter:
-        return Column(
-          children: [
-            Expanded(
-              child: Row(
-                children: [
-                  Expanded(child: _buildLeftColumn(settingHeader)),
-                  Expanded(child: _buildRightColumn(settingHeader)),
-                ],
-              ),
-            ),
-            Divider( height: 1,
-              thickness: 1, color: Colors.black,),
-            SizedBox(
-              width: _w,
-              height: _h,
-              child: MediaQuery(
-                data: MediaQuery.of(context).copyWith(
-                  size: Size(_w, _h),
+        return SizedBox.expand(
+          child: Column(
+            children: [
+              Expanded(
+                child: Row(
+                  children: [
+                    Expanded(child: _buildLeftColumn(settingHeader)),
+                    Expanded(child: _buildRightColumn(settingHeader)),
+                  ],
                 ),
-                child: const IrisRoot(),
               ),
-            ),
-          ],
+              Divider( height: 1,
+                thickness: 1, color: Colors.black,),
+              SizedBox(
+                width: _w,
+                height: _h,
+                child: MediaQuery(
+                  data: MediaQuery.of(context).copyWith(
+                    size: Size(_w, _h),
+                  ),
+                  child: const IrisRoot(),
+                ),
+              ),
+            ],
+          ),
         );
       case Alignment.topCenter:
-        return Column(
-          children: [
-            SizedBox(
-              width: _w,
-              height: _h,
-              child: MediaQuery(
-                data: MediaQuery.of(context).copyWith(
-                  size: Size(_w, _h),
+        return SizedBox.expand(
+          child: Column(
+            children: [
+              SizedBox(
+                width: _w,
+                height: _h,
+                child: MediaQuery(
+                  data: MediaQuery.of(context).copyWith(
+                    size: Size(_w, _h),
+                  ),
+                  child: const IrisRoot(),
                 ),
-                child: const IrisRoot(),
               ),
-            ),
-            Divider( height: 1,
-              thickness: 1, color: Colors.black,),
-            Expanded(
-              child: Row(
-                children: [
-                  Expanded(child: _buildLeftColumn(settingHeader)),
-                  Expanded(child: _buildRightColumn(settingHeader)),
-                ],
+              Divider( height: 1,
+                thickness: 1, color: Colors.black,),
+              Expanded(
+                child: Row(
+                  children: [
+                    Expanded(child: _buildLeftColumn(settingHeader)),
+                    Expanded(child: _buildRightColumn(settingHeader)),
+                  ],
+                ),
               ),
-            ),
-
-
-          ],
+            ],
+          ),
         );
       default:
-        return Stack(
-          children: [
-            Row(
-              children: [
-                Expanded(child: _buildLeftColumn(settingHeader)),
-                Expanded(child: _buildRightColumn(settingHeader)),
-              ],
-            ),
-          ],
+        return SizedBox.expand(
+          child: Row(
+            children: [
+              Expanded(child: _buildLeftColumn(settingHeader)),
+              Expanded(child: _buildRightColumn(settingHeader)),
+            ],
+          ),
         );
     }
   }

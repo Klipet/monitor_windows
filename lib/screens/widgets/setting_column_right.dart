@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 import '../../consts/colors.dart';
 import '../../providers/settings_right.dart';
@@ -70,12 +71,15 @@ class _SettingColumnRightState extends State<SettingColumnRight> {
             _AlignButton(Icons.border_right_outlined,
                     () => s.updateAlignment(Alignment.centerRight),
                 isActive: s.alignment == Alignment.centerRight),
+            SizedBox(height: 5.w,),
             _AlignButton(Icons.border_bottom_outlined,
                     () => s.updateAlignment(Alignment.bottomCenter),
                 isActive: s.alignment == Alignment.bottomCenter),
+            SizedBox(height: 5.w,),
             _AlignButton(Icons.border_left_outlined,
                     () => s.updateAlignment(Alignment.centerLeft),
                 isActive: s.alignment == Alignment.centerLeft),
+            SizedBox(height: 5.w,),
             _AlignButton(Icons.border_top_outlined,
                     () => s.updateAlignment(Alignment.topCenter),
                 isActive: s.alignment == Alignment.topCenter),
@@ -95,7 +99,7 @@ class _AlignButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return OutlinedButton(
+    return  OutlinedButton(
       onPressed: onPressed,
       style: OutlinedButton.styleFrom(
         backgroundColor: isActive ? Colors.green.withOpacity(0.2) : null,

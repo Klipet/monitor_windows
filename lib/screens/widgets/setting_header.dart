@@ -1,7 +1,10 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hexcolor/hexcolor.dart';
+import 'package:iris360_plugin/iris/core/services/server_data_parser.dart';
+import 'package:monitor_windows/enams/content_orientation_iris_enum.dart';
 import 'package:monitor_windows/enams/iris_status_enum.dart';
 import 'package:monitor_windows/hive_db/hive_db_setting.dart';
 import 'package:monitor_windows/services/iris_get_adb_service.dart';
@@ -40,6 +43,11 @@ class _SettingHeaderState extends State<SettingHeader> {
 
   static const _sizeBoxVariants = [2, 3, 4, 5];
 
+  double _w = 1920;
+  double _h = 1080;
+
+
+
   @override
   void initState() {
     super.initState();
@@ -49,6 +57,24 @@ class _SettingHeaderState extends State<SettingHeader> {
       _textController.text = s.textTitle;
       _minuteController.text = s.deleteHours.toString();
     });
+
+    ServerDataParser.contentSize.addListener(_onIrisContentSizeChanged);
+    final size = ServerDataParser.contentSize.value;
+    if (size != null) {
+      _w = size.width;
+      _h = size.height;
+    }
+  }
+
+  void _onIrisContentSizeChanged() {
+    final size = ServerDataParser.contentSize.value;
+    if (size == null) return;
+    setState(() {
+      _w = size.width;
+      _h = size.height;
+    });
+    final orientation = _w > _h ? 'Горизонтальное (Landscape)' : 'Вертикальное (Portrait)';
+    print('iris Razmer $_w, $_h — $orientation');
   }
 
   @override
@@ -57,6 +83,13 @@ class _SettingHeaderState extends State<SettingHeader> {
     _minuteController.dispose();
     _irisCode.dispose();
     super.dispose();
+  }
+
+  ContentOrientationIrisEnum get _orientation {
+    print('curent size Content $_w,  $_h');
+    if (_w > _h) return ContentOrientationIrisEnum.landscape;
+    if (_h > _w) return ContentOrientationIrisEnum.portrait;
+    return ContentOrientationIrisEnum.square;
   }
 
   Future<void> _pickImage(SettingsHeader s) async {
@@ -274,16 +307,20 @@ class _SettingHeaderState extends State<SettingHeader> {
           children: [
             _AlignButtonIcon(Icons.border_right_outlined,
                     () => s.updateAgnmentHeader(Alignment.centerRight),
-                isActive: s.alignment == Alignment.centerRight),
+                isActive: s.alignment == Alignment.centerRight,
+                enabled: _orientation != ContentOrientationIrisEnum.landscape),
             _AlignButtonIcon(Icons.border_bottom_outlined,
                     () => s.updateAgnmentHeader(Alignment.bottomCenter),
-                isActive: s.alignment == Alignment.bottomCenter),
+                isActive: s.alignment == Alignment.bottomCenter,
+                enabled: _orientation != ContentOrientationIrisEnum.portrait),
             _AlignButtonIcon(Icons.border_left_outlined,
                     () => s.updateAgnmentHeader(Alignment.centerLeft),
-                isActive: s.alignment == Alignment.centerLeft),
+                isActive: s.alignment == Alignment.centerLeft,
+                enabled: _orientation != ContentOrientationIrisEnum.landscape),
             _AlignButtonIcon(Icons.border_top_outlined,
                     () => s.updateAgnmentHeader(Alignment.topCenter),
-                isActive: s.alignment == Alignment.topCenter),
+                isActive: s.alignment == Alignment.topCenter,
+                enabled: _orientation != ContentOrientationIrisEnum.portrait),
           ],
         ),
       ],
@@ -293,26 +330,6 @@ class _SettingHeaderState extends State<SettingHeader> {
 
 
 
-
-
-  Future<IrisStatusEnum> _activateIris() async {
-    final request = await DeviceInfoCollector.collect(
-      pairingCode: _irisCode.text.trim(),
-    );
-    try {
-      final result = await RegisterIrisService().registerDevice(request);
-
-      if (result.errorCode == 0 && result.data != null) {
-        final data = result.data!;
-        await HiveDBSetting.setIrisApi(data.deviceKey ?? '');
-        return IrisStatusEnum.success;
-      }
-    } catch (e) {
-      debugPrint('Ошибка: $e');
-      return IrisStatusEnum.error;
-    }
-    return IrisStatusEnum.loading;
-  }
 }
 
 class _LabeledCheckbox extends StatelessWidget {
@@ -340,26 +357,27 @@ class _LabeledCheckbox extends StatelessWidget {
   }
 }
 
-
 class _AlignButtonIcon extends StatelessWidget {
-  final IconData asset;
-  final VoidCallback onPressed;
+  final IconData icon;
+  final VoidCallback onTap;
   final bool isActive;
+  final bool enabled;
 
-  const _AlignButtonIcon(this.asset, this.onPressed, {this.isActive = false});
+  const _AlignButtonIcon(this.icon, this.onTap,
+      {required this.isActive, this.enabled = true});
 
   @override
   Widget build(BuildContext context) {
-    return OutlinedButton(
-      onPressed: onPressed,
-      style: OutlinedButton.styleFrom(
+    return  enabled ?  OutlinedButton(
+      style: enabled ? OutlinedButton.styleFrom(
         backgroundColor: isActive ? Colors.green.withOpacity(0.2) : null,
-        side: BorderSide(
+        side:  BorderSide(
           color: isActive ? Colors.green : Colors.grey,
           width: isActive ? 2 : 1,
         ),
-      ),
-      child: Icon(asset, size: 40, color: isActive ? Colors.green : Colors.black),
-    );
+      ): null,
+      onPressed: enabled ? onTap : null,
+      child:enabled ?  Icon(icon, size: 40, color: isActive ? Colors.green : Colors.black): null,
+    ): Container();
   }
 }
