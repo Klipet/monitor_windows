@@ -245,7 +245,7 @@ class _IrisAnimationWidgetState extends State<IrisAnimationWidget>
         final maxFit = itemsPerRow * rows;
 
         return SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
+          scrollDirection: Axis.horizontal ,
           child: Consumer<SettingsBoxLeft>(
             builder: (_, settingsBox, __) {
               final sorted = List.from(widget.ordersListLeft)
